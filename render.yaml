@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: flashremit
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: APP_NAME
+        value: FlashRemit
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: BEHIND_PROXY
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
